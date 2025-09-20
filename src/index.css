@@ -1,0 +1,282 @@
+/* Header */
+.bar {
+  background: #2b2b2b;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+.bar-left {
+  font-size: 18px;
+}
+.admin-btn {
+  background: #2b2b2b;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-bottom: 2px solid #2b9ff0;
+}
+.admin-btn:focus {
+  outline: 2px solid #2b9ff0;
+  outline-offset: 3px;
+}
+
+/* Overlay ด้านหลังป๊อปอัพ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 90;
+}
+
+/* กล่องป๊อปอัพด้านขวาบน */
+.admin-popup {
+  position: fixed;
+  top: 46px;
+  right: 10px;
+  width: 220px;
+  background: #777;
+  color: #fff;
+  border-radius: 4px;
+  z-index: 100;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  border-top: 3px solid #2b9ff0;
+}
+.popup-title {
+  padding: 10px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.popup-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+.popup-list li {
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.popup-list li:hover,
+.popup-list li:focus {
+  background: #6a6a6a;
+}
+.popup-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.logout-btn {
+  width: 100%;
+  text-align: left;
+  background: #6a6a6a;
+  color: #fff;
+  border: none;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.logout-btn:hover {
+  background: #5f5f5f;
+}
+
+/* พื้นหลัง+คอนเทนต์เดิม */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f5f6fb;
+  color: #111;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+/* พื้นฐาน */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f5f6fb;
+  color: #111;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px;
+}
+a {
+  text-decoration: none;
+}
+
+/* Header เทาเข้ม */
+.bar {
+  background: #2b2b2b;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  font-weight: 700;
+}
+.bar-left {
+  font-size: 18px;
+}
+.bar-right {
+  opacity: 0.95;
+}
+
+/* แถวบน: search + ปุ่มเขียว */
+.topline {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0;
+}
+.searchbox {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #dfe3ee;
+  border-radius: 999px;
+  outline: none;
+  background: #f1f3f7;
+}
+.addbtn {
+  background: #35d17a;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ชื่อหัวตาราง */
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 8px 0 10px;
+}
+
+/* ตารางเส้นคอลัมน์ชัด */
+.tablewrap {
+  background: #fff;
+  border: 1px solid #e3e6ef;
+  border-radius: 14px;
+  overflow: auto;
+}
+.gridtable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 900px;
+}
+.gridtable th,
+.gridtable td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e9ecf4;
+  border-right: 1px solid #e9ecf4;
+}
+.gridtable th:last-child,
+.gridtable td:last-child {
+  border-right: none;
+}
+.gridtable thead th {
+  background: #f6f7fb;
+  text-align: left;
+  font-weight: 800;
+}
+.gridtable tbody tr:hover {
+  background: #fafbff;
+}
+.empty {
+  text-align: center;
+  color: #888;
+  padding: 20px 0;
+}
+
+/* ปุ่มจัดการ */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  padding: 8px 10px;
+  border: 1px solid #e3e6ef;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #f2f4f8;
+}
+.btn.blue {
+  background: #4f7cff;
+  color: #fff;
+  border: none;
+}
+.btn.red {
+  background: #ff6b6b;
+  color: #fff;
+  border: none;
+}
+.btn.green {
+  background: #2dbd6f;
+  color: #fff;
+  border: none;
+}
+
+/* ฟอร์ม */
+.card {
+  background: #fff;
+  border: 1px solid #e3e6ef;
+  border-radius: 14px;
+  padding: 18px;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field span {
+  font-size: 13px;
+  color: #555;
+}
+.field input {
+  padding: 10px 12px;
+  border: 1px solid #e1e4ef;
+  border-radius: 10px;
+}
+.formactions {
+  display: flex;
+  gap: 10px;
+  grid-column: 1/-1;
+}
+
+/* เพจจิ้งด้านล่าง */
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.page,
+.link {
+  border: 1px solid #e3e6ef;
+  background: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.page.active {
+  background: #e63946;
+  color: #fff;
+  border-color: #e63946;
+}
+.link:disabled {
+  opacity: 0.5;
+}
