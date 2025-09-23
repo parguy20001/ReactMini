@@ -2,7 +2,10 @@ import { Routes, Route } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import EmployeeList from "./EmployeeList";
 import EmployeeForm from "./EmployeeForm";
-import "./index.css";
+import "./App.css";
+import "./EmployeeList.css";
+import "./EmployeeForm.css";
+
 import Swal from "sweetalert2";
 // import "sweetalert2/dist/sweetalert2.min.css";
 

@@ -1,0 +1,42 @@
+/* พื้นฐาน */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f5f6fb;
+  color: #111;
+}
+a {
+  text-decoration: none;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+/* ปุ่มทั่วไป ใช้ร่วมกัน */
+.btn {
+  padding: 8px 10px;
+  border: 1px solid #e3e6ef;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #f2f4f8;
+}
+.btn.blue {
+  background: #4f7cff;
+  color: #fff;
+  border: none;
+}
+.btn.red {
+  background: #ff6b6b;
+  color: #fff;
+  border: none;
+}
+.btn.green {
+  background: #2dbd6f;
+  color: #fff;
+  border: none;
+}
