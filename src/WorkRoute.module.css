@@ -1,0 +1,339 @@
+:root {
+  --brand: #000000; /* ม่วงหัวข้อ */
+  --green: #22c55e; /* เขียว active */
+  --green-ghost: #bbf7d0; /* เขียวอ่อน */
+  --gray-1: #111;
+  --gray-2: #444;
+  --gray-3: #9ca3af;
+  --gray-4: #e5e7eb;
+  --panel: #e9eaee;
+  --bg: #f5f6fb;
+  --blue: #1e90ff; /* ไฮไลท์เวลา */
+}
+
+/* โครงหน้า */
+.work-shell {
+  display: grid;
+  grid-template-rows: 56px 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  color: #111;
+}
+.topbar {
+  grid-row: 1/2;
+  background: #2b2b2b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.brand {
+  font-weight: 800;
+}
+
+.driver-btn {
+  background: #2b2b2b;
+  color: #fff;
+  border: none;
+  border-bottom: 2px solid #2b9ff0;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.driver-btn:focus {
+  outline: 2px solid #2b9ff0;
+  outline-offset: 3px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 90;
+}
+.menu-popup {
+  position: fixed;
+  top: 56px;
+  right: 12px;
+  width: 220px;
+  background: #777;
+  color: #fff;
+  border-radius: 6px;
+  z-index: 100;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  border-top: 3px solid #2b9ff0;
+}
+.menu-title {
+  padding: 10px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+.menu-list li {
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.menu-list li:hover,
+.menu-list li:focus {
+  background: #6a6a6a;
+}
+.menu-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.menu-logout {
+  width: 100%;
+  text-align: left;
+  background: #6a6a6a;
+  color: #fff;
+  border: none;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.menu-logout:hover {
+  background: #5f5f5f;
+}
+
+/* ======= ทำให้คอนเทนต์เต็มจอ + padding สเกลตามจอ ======= */
+.content {
+  width: 100%;
+  max-width: 100vw; /* ยกเลิกการล็อก 1100px */
+  margin: 0; /* ไม่ต้องเซ็นเตอร์ด้วย margin auto */
+  padding: clamp(16px, 3vw, 40px);
+  box-sizing: border-box;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.back-btn {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--gray-2);
+}
+.title {
+  margin: 0;
+  color: var(--brand);
+  font-size: 28px;
+}
+.grow {
+  flex: 1;
+}
+.start-time {
+  margin-right: 12px;
+  color: #6b7280;
+}
+.start-time b {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pill-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+.pill-btn.green {
+  background: var(--green);
+  color: #fff;
+}
+.pill-btn.red {
+  background: #ef4444;
+  color: #fff;
+}
+.pill-btn.disabled {
+  background: #cbd5e1;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+/* ======= แถวจุด รองรับ 1–6 จุด / ระยะสเกลตามจอ ======= */
+.stops-row {
+  --gap: clamp(16px, 4vw, 56px); /* ช่องว่าง responsive */
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(120px, 1fr));
+  gap: var(--gap);
+  align-items: flex-start;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: clamp(12px, 2.4vw, 26px);
+  margin: 12px 0 22px;
+}
+.stop-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 120px;
+}
+
+/* เส้นเชื่อม (ตัดเป๊ะกับวง) */
+.stop-col::after {
+  content: "";
+  position: absolute;
+  top: 38px; /* กึ่งกลางไอคอน */
+  left: calc(50% + 28px); /* 28px = ครึ่งของไอคอน 56px */
+  width: calc(100% + var(--gap) - 56px);
+  height: 3px;
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+.stop-col:last-child::after {
+  display: none;
+}
+
+/* ปุ่ม check บนจุด */
+.mini-check {
+  margin-top: -8px;
+  border-radius: 999px;
+  border: 1px solid var(--gray-4);
+  padding: 2px 10px;
+  background: #fff;
+  color: #333;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mini-check.success {
+  background: var(--green);
+  border: none;
+  color: #fff;
+}
+.mini-space {
+  height: 22px;
+}
+
+/* ไอคอนหมุด */
+.pin {
+  width: 56px;
+  height: 56px;
+}
+.pin-bg {
+  fill: #f3f4f6;
+}
+.pin-body {
+  fill: #cbd5e1;
+}
+.pin.active .pin-body,
+.pin.done .pin-body {
+  fill: var(--green);
+}
+.pin.active .pin-bg {
+  fill: var(--green-ghost);
+}
+
+.stop-label {
+  font-weight: 700;
+  color: #4b5563;
+}
+
+/* ======= การ์ดข้อมูล + ไทม์ไลน์ (ซ้าย 35% ขวา 65%) ======= */
+.info-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 35%) 1fr;
+  gap: clamp(12px, 2vw, 24px);
+  align-items: stretch;
+}
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  overflow: hidden; /* กันข้อความล้น */
+}
+.info-title {
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #374151;
+}
+.info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.info-list li {
+  padding: 4px 0;
+  color: #374151;
+  word-break: break-word;
+}
+
+/* ไทม์ไลน์ */
+.timeline {
+  list-style: none;
+  margin: 6px 0 2px;
+  padding: 0;
+  display: grid;
+  row-gap: 26px;
+}
+.timeline li {
+  display: grid;
+  grid-template-columns: 90px 18px 1fr;
+  align-items: start;
+  column-gap: 12px;
+}
+.t-time {
+  font-weight: 800;
+  color: #6b7280;
+}
+.t-time.hl {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dot-col {
+  position: relative;
+  min-height: 18px;
+}
+.dot {
+  position: absolute;
+  left: 7px;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+.dot.green {
+  background: var(--green);
+}
+.vert {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  bottom: -24px; /* หยุดก่อนวงถัดไปเล็กน้อย */
+  width: 2px;
+  background: #d1d5db;
+  border-radius: 2px;
+}
+.timeline li:last-child .vert {
+  display: none;
+}
+.desc {
+  color: #374151;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* ย่อหน้าจอ */
+@media (max-width: 980px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .stops-row {
+    --gap: 22px;
+  }
+}

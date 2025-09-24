@@ -1,0 +1,135 @@
+/* โครงหลักของแอป (ใช้เฉพาะ App.jsx) */
+:root {
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f5f6fb;
+  color: #111;
+}
+
+.topbar {
+  background: #2b2b2b;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  font-weight: 700;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+.nav {
+  display: flex;
+  gap: 20px;
+  opacity: 0.95;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+/* Header */
+.bar {
+  background: #2b2b2b;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  font-weight: 700;
+}
+.bar-left {
+  font-size: 18px;
+}
+
+/* ปุ่ม ADMIN */
+.admin-btn {
+  background: #2b2b2b;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-bottom: 2px solid #2b9ff0;
+}
+.admin-btn:focus {
+  outline: 2px solid #2b9ff0;
+  outline-offset: 3px;
+}
+
+/* Overlay หลังเมนู */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 90;
+}
+
+/* กล่องเมนูขวาบน */
+.admin-popup {
+  position: fixed;
+  top: 46px;
+  right: 10px;
+  width: 220px;
+  background: #777;
+  color: #fff;
+  border-radius: 4px;
+  z-index: 100;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  border-top: 3px solid #2b9ff0;
+}
+.popup-title {
+  padding: 10px 12px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.popup-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+.popup-list li {
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.popup-list li:hover,
+.popup-list li:focus {
+  background: #6a6a6a;
+}
+.popup-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.logout-btn {
+  width: 100%;
+  text-align: left;
+  background: #6a6a6a;
+  color: #fff;
+  border: none;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.logout-btn:hover {
+  background: #5f5f5f;
+}
+
+/* โครงหน้าหลัก ถ้ายังไม่มี */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f5f6fb;
+  color: #111;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px;
+}
